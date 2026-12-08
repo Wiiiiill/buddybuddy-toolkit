@@ -6,11 +6,19 @@ export function CopyFilesBasedOnPrefix(arg1:string):Promise<number>;
 
 export function DecodeFilenames(arg1:string):Promise<number>;
 
+export function EncodeFileToVideo(arg1:string,arg2:string,arg3:main.VideoEncodeOptions):Promise<main.VideoEncodeResult>;
+
 export function GetConfig():Promise<main.Config>;
 
 export function ListImageFiles(arg1:string):Promise<Array<main.ImageFileInfo>>;
 
 export function OpenFolder():Promise<string>;
+
+export function OpenPath(arg1:string):Promise<void>;
+
+export function PickFile(arg1:string,arg2:string,arg3:string):Promise<string>;
+
+export function PickSaveFile(arg1:string,arg2:string,arg3:string,arg4:string):Promise<string>;
 
 export function ReadImageBase64(arg1:string):Promise<string>;
 
@@ -23,3 +31,5 @@ export function ResetConfig():Promise<main.Config>;
 export function ResolveClose(arg1:string):Promise<void>;
 
 export function SaveConfig(arg1:main.Config):Promise<void>;
+
+export function SaveFileFromBase64(arg1:string,arg2:string):Promise<void>;

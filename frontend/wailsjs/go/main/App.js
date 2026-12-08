@@ -10,6 +10,10 @@ export function DecodeFilenames(arg1) {
   return window['go']['main']['App']['DecodeFilenames'](arg1);
 }
 
+export function EncodeFileToVideo(arg1, arg2, arg3) {
+  return window['go']['main']['App']['EncodeFileToVideo'](arg1, arg2, arg3);
+}
+
 export function GetConfig() {
   return window['go']['main']['App']['GetConfig']();
 }
@@ -20,6 +24,18 @@ export function ListImageFiles(arg1) {
 
 export function OpenFolder() {
   return window['go']['main']['App']['OpenFolder']();
+}
+
+export function OpenPath(arg1) {
+  return window['go']['main']['App']['OpenPath'](arg1);
+}
+
+export function PickFile(arg1, arg2, arg3) {
+  return window['go']['main']['App']['PickFile'](arg1, arg2, arg3);
+}
+
+export function PickSaveFile(arg1, arg2, arg3, arg4) {
+  return window['go']['main']['App']['PickSaveFile'](arg1, arg2, arg3, arg4);
 }
 
 export function ReadImageBase64(arg1) {
@@ -44,4 +60,8 @@ export function ResolveClose(arg1) {
 
 export function SaveConfig(arg1) {
   return window['go']['main']['App']['SaveConfig'](arg1);
+}
+
+export function SaveFileFromBase64(arg1, arg2) {
+  return window['go']['main']['App']['SaveFileFromBase64'](arg1, arg2);
 }

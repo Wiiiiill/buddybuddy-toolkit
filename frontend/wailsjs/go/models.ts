@@ -70,6 +70,55 @@ export namespace main {
 	        this.size = source["size"];
 	    }
 	}
+	
+	export class VideoEncodeOptions {
+	    chunkSize: number;
+	    fps: number;
+	    scale: number;
+	    margin: number;
+	    ecc: string;
+	    compress: boolean;
+	
+	    static createFrom(source: any = {}) {
+	        return new VideoEncodeOptions(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.chunkSize = source["chunkSize"];
+	        this.fps = source["fps"];
+	        this.scale = source["scale"];
+	        this.margin = source["margin"];
+	        this.ecc = source["ecc"];
+	        this.compress = source["compress"];
+	    }
+	}
+	export class VideoEncodeResult {
+	    outputPath: string;
+	    frames: number;
+	    originalBytes: number;
+	    storedBytes: number;
+	    videoBytes: number;
+	    compressed: boolean;
+	    width: number;
+	    height: number;
+	
+	    static createFrom(source: any = {}) {
+	        return new VideoEncodeResult(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.outputPath = source["outputPath"];
+	        this.frames = source["frames"];
+	        this.originalBytes = source["originalBytes"];
+	        this.storedBytes = source["storedBytes"];
+	        this.videoBytes = source["videoBytes"];
+	        this.compressed = source["compressed"];
+	        this.width = source["width"];
+	        this.height = source["height"];
+	    }
+	}
 
 }
 

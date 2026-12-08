@@ -1,12 +1,13 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
 import { useI18n } from "vue-i18n";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { WindowMinimise, Quit } from "../../wailsjs/runtime";
 import { useConfigStore, THEMES } from "../stores/config";
 
 const { t, availableLocales: languages, locale } = useI18n();
 const router = useRouter();
+const route = useRoute();
 const configStore = useConfigStore();
 
 const localeCodes = { "en": "EN", "zh-Hans": "ZH" };
@@ -50,8 +51,22 @@ const close = () => Quit();
 <template>
   <header
     class="draggable relative z-50 flex h-12 items-center border-b border-base-300 bg-base-200 select-none">
-    <!-- 标题（左） -->
-    <div class="px-3 font-bold">{{ t('g.title') }}</div>
+    <!-- 标题 + 导航（左） -->
+    <div class="flex items-center gap-1 pl-3">
+      <div class="font-bold">{{ t('g.title') }}</div>
+      <div class="no-drag ml-2 flex items-center gap-0.5">
+        <button
+          :class="['btn btn-ghost btn-xs', route.name === 'home' ? 'btn-active' : 'opacity-70']"
+          @click="router.push('/')">
+          {{ t('nav.tools') }}
+        </button>
+        <button
+          :class="['btn btn-ghost btn-xs', route.name === 'fileVideo' ? 'btn-active' : 'opacity-70']"
+          @click="router.push('/file-video')">
+          {{ t('nav.fileVideo') }}
+        </button>
+      </div>
+    </div>
 
     <!-- 语言 + 主题 + 设置（绝对居中，位置固定） -->
     <div
